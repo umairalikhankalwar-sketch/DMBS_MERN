@@ -1,0 +1,192 @@
+/* =========================================
+   1. ROOT DESIGN TOKENS (LIGHT & DARK SYNC)
+   ========================================= */
+:root {
+  /* Light Mode Palette */
+  --text: #475569;
+  --text-h: #0f172a;
+  --bg: #f8fafc;
+  --bg-elevated: rgba(255, 255, 255, 0.8);
+  --border: rgba(15, 23, 42, 0.08);
+  --code-bg: #f1f5f9;
+  
+  /* Brand Accents */
+  --accent: #7c3aed;
+  --accent-light: #a78bfa;
+  --accent-bg: rgba(124, 58, 237, 0.08);
+  --accent-border: rgba(124, 58, 237, 0.35);
+  --accent-glow: rgba(124, 58, 237, 0.25);
+  --social-bg: rgba(241, 245, 249, 0.7);
+  
+  /* Elevation & Shadows */
+  --shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.06),
+    0 8px 10px -6px rgba(0, 0, 0, 0.04);
+
+  /* Typography & Physics */
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --heading: "Poppins", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font: 17px/1.6 var(--sans);
+  letter-spacing: -0.01em;
+  color-scheme: light dark;
+  color: var(--text);
+  background-color: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   2. DARK MODE (MATCHES YOUR APP THEME)
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #94a3b8;
+    --text-h: #f8fafc;
+    --bg: #0b0a14;
+    --bg-elevated: rgba(22, 19, 43, 0.65);
+    --border: rgba(255, 255, 255, 0.08);
+    --code-bg: rgba(139, 92, 246, 0.12);
+    
+    --accent: #8b5cf6;
+    --accent-light: #c4b5fd;
+    --accent-bg: rgba(139, 92, 246, 0.15);
+    --accent-border: rgba(196, 181, 253, 0.35);
+    --accent-glow: rgba(139, 92, 246, 0.35);
+    --social-bg: rgba(30, 26, 58, 0.6);
+    
+    --shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+/* =========================================
+   3. AMBIENT CANVAS & ROOT LAYOUT SHELL
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(circle at 18% 12%, var(--accent-bg), transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(56, 189, 248, 0.08), transparent 45%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+#root {
+  position: relative;
+  width: min(1160px, 100%);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding-inline: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  /* Subtle architectural side borders with fade-out edges */
+  border-inline: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--bg-elevated) 50%,
+    transparent 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* =========================================
+   4. FLUID TYPOGRAPHY & HEADINGS
+   ========================================= */
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: clamp(20px, 4vw, 36px) 0;
+  background: linear-gradient(135deg, var(--text-h) 35%, var(--accent-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: clamp(20px, 2.5vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0 0 10px;
+}
+
+p {
+  margin: 0;
+  color: var(--text);
+}
+
+/* =========================================
+   5. CODE BADGES & INTERACTIVE COUNTERS
+   ========================================= */
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  color: var(--text-h);
+  transition: all 0.25s var(--ease-spring);
+}
+
+code {
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 4px 10px;
+  color: var(--accent);
+  background: var(--code-bg);
+  border: 1px solid var(--accent-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.counter {
+  padding: 8px 16px;
+  font-weight: 600;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.counter:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+  color: #ffffff;
+}
